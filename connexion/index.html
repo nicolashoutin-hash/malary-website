@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Espace client | MALARY</title>
+<!--
+  Page d'entrée vers le DashboardManager, par produit.
+  Paramètre : ?produit=city|alert|site|safe|school|hotel (clé courte, cohérente
+  avec les e-mails de bienvenue émis par le control plane MALARY).
+  AUCUN identifiant n'est jamais présent dans l'URL.
+-->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050f1e;color:#f4f1ea;font:16px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,720px);padding:clamp(24px,5vw,48px);background:#081a35;border:1px solid #163256;border-radius:20px}
+header{color:#c7a05a;letter-spacing:.24em;font-size:24px;font-weight:600}
+h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:24px 0 12px}
+p{color:#d4d7de}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:28px 0}
+a{color:#c7a05a}
+nav a{display:block;padding:15px;border:1px solid #365175;border-radius:10px;text-decoration:none;font-weight:600;color:#f4f1ea}
+nav a:hover,nav a:focus-visible{border-color:#c7a05a;background:#0c2140}
+nav a.primary{background:#c7a05a;color:#050f1e;border-color:#c7a05a;text-align:center}
+footer{border-top:1px solid #163256;padding-top:20px;font-size:14px;color:#8c93a0}
+a:focus-visible{outline:3px solid #f4f1ea;outline-offset:3px}
+</style></head>
+<body><main>
+<header>MALARY</header>
+<h1 id="title">Votre espace client</h1>
+<p id="intro">Sélectionnez votre solution pour accéder à votre DashboardManager.</p>
+<nav id="products" aria-label="Solutions MALARY">
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowcity">MALARY City</a>
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowalert">MALARY Alert</a>
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowsite">MALARY Site</a>
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowsafe">MALARY Safe</a>
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowschool">MALARY School</a>
+  <a href="https://malary-dashboardmanager.web.app/dashboard/login?product=flowhotel">MALARY Hotel</a>
+</nav>
+<p id="change" hidden><a href="./">Choisir une autre solution</a></p>
+<footer>Accès réservé aux administrateurs autorisés. Besoin d'aide ? <a href="mailto:contact@malary.eu">contact@malary.eu</a><br><a href="https://malary.eu/">Retour au site MALARY</a></footer>
+</main>
+<script>
+// Clé courte (?produit=city) → libellé + clé produit complète du Manager.
+var PRODUCTS = { city:'City', alert:'Alert', site:'Site', safe:'Safe', school:'School', hotel:'Hotel' };
+var key = new URLSearchParams(location.search).get('produit');
+if (key) key = key.toLowerCase();
+if (Object.prototype.hasOwnProperty.call(PRODUCTS, key)) {
+  var name = PRODUCTS[key];
+  document.getElementById('title').textContent = 'Bienvenue sur MALARY ' + name;
+  document.getElementById('intro').textContent = 'Connectez-vous avec votre compte administrateur pour gérer votre établissement, vos collaborateurs et vos signalements.';
+  var nav = document.getElementById('products');
+  var a = document.createElement('a');
+  a.className = 'primary';
+  a.href = 'https://malary-dashboardmanager.web.app/dashboard/login?product=flow' + key;
+  a.textContent = 'Accéder à mon DashboardManager';
+  nav.replaceChildren(a);
+  document.getElementById('change').hidden = false;
+}
+</script>
+</body></html>
